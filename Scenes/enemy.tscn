@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bqyx7dcutcomw"]
+
+[ext_resource type="Script" uid="uid://bkvo53vqxo85k" path="res://Scripts/enemy.gd" id="1_hghv2"]
+
+[node name="Enemy" type="Node2D" unique_id=1667397759]
+script = ExtResource("1_hghv2")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1736278512]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1289812570]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=969034280]
+
+[node name="HealthBar" type="Node2D" parent="." unique_id=1444956359]
+
+[node name="ProgressBar" type="ProgressBar" parent="HealthBar" unique_id=1732341318]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1847269232]
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1779219682]
+
+[node name="AttackBox" type="Area2D" parent="." unique_id=125574963]
