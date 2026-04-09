@@ -10,14 +10,13 @@ extends Resource
 @export var health_regen_per_second: float = 0.0
 
 @export_group("Movement")
-@export var move_speed: float = 80.0
-@export var acceleration: float = 400.0
+@export var move_speed: float = 10.0
+@export var acceleration: float = 0.0
 
 @export_group("Combat")
-@export var damage: float = 15.0
+@export var contact_damage: float = 15.0
 @export var attack_range: float = 30.0
 @export var attack_cooldown: float = 1.2
-@export var knockback_resistance: float = 0.0
 
 @export_group("Resistance")
 @export var resistances: Dictionary = {
@@ -39,6 +38,7 @@ extends Resource
 	"air": 0.0
 }
 @export var essence_drop_chance: float = 1.0 ## Keep it between 0 - 1. Used for % chance.
+@export var essence_quality: float = 1.0 ## Potency
 
 @export_group("Scaling")
 @export var health_scale_per_level: float = 1.15
@@ -48,4 +48,4 @@ func get_scaled_health(level: int) -> float:
 	return max_health * pow(health_scale_per_level, level - 1)
 
 func get_scaled_damage(level: int) -> float:
-	return damage * pow(damage_scale_per_level, level - 1)
+	return contact_damage * pow(damage_scale_per_level, level - 1)

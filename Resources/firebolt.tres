@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://bc7abitra4f4a"]
+
+[ext_resource type="Script" uid="uid://biphle8ltwala" path="res://Resources/spell_data.gd" id="1_sp6lq"]
+
+[resource]
+script = ExtResource("1_sp6lq")
+spell_name = "Firebolt"
+description = "Small ball of fire shot at an enemy"
+base_damage = 0.0
+damage_types = {
+"air": 0.0,
+"earth": 0.0,
+"fire": 50.0,
+"water": 0.0
+}
+metadata/_custom_type_script = "uid://biphle8ltwala"

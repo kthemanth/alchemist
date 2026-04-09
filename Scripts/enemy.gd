@@ -24,7 +24,7 @@ var current_state: State = State.IDLE
 var current_health: float = 0.0
 var current_damage: float = 0.0
 var current_speed: float = 0.0
-var current_level: float = 0.0
+var current_level: int = 1
 
 
 signal died(enemy: Enemy, data: EnemyData)
@@ -89,6 +89,7 @@ func _perform_attack():
 
 func _take_damage():
 	## Need to do this, connect into player attack and spells probably?
+	## Also need to take the dictionary of resistances from Resource file
 	pass
 
 

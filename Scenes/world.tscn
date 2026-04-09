@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://nk13040tssus"]
+
+[ext_resource type="Texture2D" uid="uid://dohqdul5pyosk" path="res://Assets/floor1.png" id="1_5a7ea"]
+[ext_resource type="Script" uid="uid://dp6434l8qgn5s" path="res://Scenes/world.gd" id="1_5ukr8"]
+[ext_resource type="Script" uid="uid://cb5by3qeqgk0g" path="res://Scenes/camera_follow.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://bom4s0ug2ghnd" path="res://Scenes/player.tscn" id="1_a02cp"]
+[ext_resource type="Texture2D" uid="uid://c3l6stlp1qx40" path="res://Assets/backwall.png" id="3_8j60k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5a7ea"]
+render_priority = -2
+transparency = 1
+albedo_texture = ExtResource("3_8j60k")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o06y3"]
+material = SubResource("StandardMaterial3D_5a7ea")
+size = Vector2(32, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo5ed"]
+render_priority = -1
+transparency = 1
+albedo_texture = ExtResource("1_5a7ea")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yp4wr"]
+material = SubResource("StandardMaterial3D_fo5ed")
+size = Vector2(32, 18)
+
+[node name="World" type="Node3D" unique_id=1760694577 node_paths=PackedStringArray("depth_sorted_nodes")]
+script = ExtResource("1_5ukr8")
+depth_sorted_nodes = [NodePath("Player")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2024126724]
+transform = Transform3D(1, 0, 0, 0, 0.60181504, 0.79863554, 0, -0.79863554, 0.60181504, -0.40057993, 16, 17.26749)
+script = ExtResource("1_8j60k")
+target = NodePath("../Player")
+offset = Vector3(0, 16, 10)
+
+[node name="WallMeshInstance3D" type="MeshInstance3D" parent="." unique_id=137049290]
+transform = Transform3D(1, 0, 0, 0, 0.5764322, -0.8171449, 0, 0.8171449, 0.5764322, 0, 2.1808586, -12.145788)
+mesh = SubResource("PlaneMesh_o06y3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1018296139]
+transform = Transform3D(0.9432458, -0.23482686, 0.23482685, 0, 0.70710677, 0.7071068, -0.33209532, -0.66697556, 0.6669755, 2.0412993, 14.9073, 10.925382)
+shadow_enabled = true
+
+[node name="FloorMeshInstance3D" type="MeshInstance3D" parent="." unique_id=936734808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.42230415)
+mesh = SubResource("PlaneMesh_yp4wr")
+
+[node name="Player" parent="." unique_id=994059475 instance=ExtResource("1_a02cp")]
